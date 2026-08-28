@@ -1,7 +1,5 @@
 import "dotenv/config";
-
 import app from "./app.js";
-
 import { db } from "./prisma/db.js";
 import { env } from "./config";
 
