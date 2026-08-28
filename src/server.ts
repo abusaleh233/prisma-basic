@@ -1,24 +1,25 @@
-import app from "./app";
+import "dotenv/config";
+
+import app from "./app.js";
+
+import { db } from "./prisma/db.js";
 import { env } from "./config";
-import { prisma } from "./lib/prisma";
 
 async function main() {
   try {
-    await prisma.$connect();
+    await db.connect();
+
     console.log("✅ Database connected");
 
     app.listen(env.port, () => {
-      console.log(`🚀 Server running on http://localhost:${env.port}`);
+      console.log(
+        `🚀 Server running on http://localhost:${env.port}`,
+      );
     });
-  } catch (err) {
-    console.error("❌ Failed to start server:", err);
+  } catch (error) {
+    console.error("❌ Failed to start server:", error);
     process.exit(1);
   }
 }
 
 main();
-
-process.on("SIGINT", async () => {
-  await prisma.$disconnect();
-  process.exit(0);
-});

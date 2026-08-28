@@ -1,7 +1,8 @@
-import express, { Application, Request, Response } from "express";
+import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import { StatusCodes } from "http-status-codes";
+import type { Application } from "express";
 import { env } from "./config";
 
 
@@ -18,18 +19,5 @@ app.use(
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
-
-// Health check
-app.get("/health", (_req: Request, res: Response) => {
-  res.status(StatusCodes.OK).json({ success: true, message: "Server is healthy" });
-});
-
-// Routes
-app.use("/api/auth", authRoutes);
-app.use("/api/posts", postRoutes);
-
-// 404 + error handler (must be last)
-app.use(notFoundHandler);
-app.use(errorHandler);
 
 export default app;
